@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адміністратор | Шифрування даних</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <div class="layout">
+        <aside class="info">
+            <div class="logo-circle">🛡️</div>
+            <h1>Admin<span>Desk</span></h1>
+            <p class="info-text">
+                Ця панель дозволяє переглядати усіх зареєстрованих користувачів. Паролі зберігаються
+                у вигляді хешів, тому вони не відображаються навіть для адміністратора.
+            </p>
+            <ul class="tips">
+                <li>Адміністратор може скинути пароль (видалити обліковий запис).</li>
+                <li>Користувач зможе зареєструватися з новим паролем.</li>
+                <li>Усі дані користувачів шифруються перед збереженням у LocalStorage.</li>
+            </ul>
+            <div class="validation-summary">
+                <h2>Статус доступу</h2>
+                <div class="badges">
+                    <div class="badge badge-valid">Адміністратор авторизований</div>
+                </div>
+                <p class="summary-text">
+                    Якщо ви потрапили на цю сторінку без логіну адміністратора, буде виконано
+                    автоматичне перенаправлення назад на форму авторизації.
+                </p>
+            </div>
+        </aside>
+
+        <main class="form-card">
+            <h2>Панель адміністратора</h2>
+            <p class="subtitle">
+                Список користувачів, завантажених з LocalStorage, відображається у вигляді таблиці.
+                Ви можете скинути пароль будь-якого користувача.
+            </p>
+
+            <div class="admin-info">
+                <span class="badge-admin">Вхід як: адміністратор</span>
+                <button id="logoutAdmin" class="secondary-button">Вийти</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ім'я</th>
+                        <th>Email</th>
+                        <th>Пароль</th>
+                        <th>Дії</th>
+                    </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                    <!-- Рядки генеруються з JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="small-note">
+                Примітка: реальні системи ніколи не показують паролі. Тут відображається лише те,
+                що пароль захищено (●●●●●), а будь-яка операція з скиданням виконується без доступу
+                до справжнього пароля.
+            </p>
+
+            <div class="hint-links">
+                <a href="index.html">Повернутися до авторизації</a>
+                <a href="user.html">Перейти до сторінки користувача</a>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
